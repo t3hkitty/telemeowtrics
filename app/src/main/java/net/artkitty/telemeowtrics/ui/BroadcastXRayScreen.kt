@@ -18,11 +18,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 /**
- * Data model for a cataloged system broadcast.
+ * Data model for a cataloged system broadcast with composite glyph annotation.
  */
 data class BroadcastCatalogItem(
     val action: String,
     val peeRating: PeeChartRating,
+    val subjectEmoji: String,
+    val compositeGlyph: String,
     val plainTrigger: String,
     val legitimateUse: String,
     val monetizationAngle: String,
@@ -37,14 +39,18 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.intent.action.TIME_TICK",
         peeRating = PeeChartRating.SNEEZE,
+        subjectEmoji = "⌚",
+        compositeGlyph = "🤧⌚",
         plainTrigger = "The system clock ticked forward by one minute.",
-        legitimateUse = "Alarm clocks, system widgets, lockscreen updates.",
+        legitimateUse = "Alarm clocks, system widgets, lockscreen clock rendering updates.",
         monetizationAngle = "Very low. Used by ad SDKs as a heartbeat keeper to wake up telemetry collection routines.",
         isAudhdNoise = true
     ),
     BroadcastCatalogItem(
         action = "android.intent.action.CONFIGURATION_CHANGED",
         peeRating = PeeChartRating.SNEEZE,
+        subjectEmoji = "📐",
+        compositeGlyph = "🤧📐",
         plainTrigger = "Device orientation flipped or font scale / display density changed.",
         legitimateUse = "Apps adjusting responsive layout constraints and column counts.",
         monetizationAngle = "Negligible. Combined with screen dimensions for browser/canvas fingerprinting.",
@@ -53,6 +59,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.intent.action.CLOSE_SYSTEM_DIALOGS",
         peeRating = PeeChartRating.SNEEZE,
+        subjectEmoji = "🚪",
+        compositeGlyph = "🤧🚪",
         plainTrigger = "User pressed Home or opened Recent Apps.",
         legitimateUse = "Dismissing transient modal dropdowns, tooltips, or popups.",
         monetizationAngle = "Tracks session pause timestamps to gauge app switching habits.",
@@ -61,6 +69,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.intent.action.LOCALE_CHANGED",
         peeRating = PeeChartRating.SNEEZE,
+        subjectEmoji = "🌐",
+        compositeGlyph = "🤧🌐",
         plainTrigger = "User switched device language or regional formatting.",
         legitimateUse = "Reloading localized string resources and RTL layouts.",
         monetizationAngle = "Infers country and primary language for localized ad targeting.",
@@ -70,6 +80,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.intent.action.HEADSET_PLUG",
         peeRating = PeeChartRating.SIP_OF_WATER,
+        subjectEmoji = "🎧",
+        compositeGlyph = "🙂🎧",
         plainTrigger = "Wired headphones or AUX cable plugged in or unplugged.",
         legitimateUse = "Audio players pausing playback or redirecting output channel.",
         monetizationAngle = "Infers commuting state, private listening sessions, or workstation docking.",
@@ -78,6 +90,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.media.AUDIO_BECOMING_NOISY",
         peeRating = PeeChartRating.SIP_OF_WATER,
+        subjectEmoji = "🎧",
+        compositeGlyph = "🙂🎧",
         plainTrigger = "Audio route disconnected while playing music.",
         legitimateUse = "Mandatory standard compliance: pausing audio playback to avoid blasting speakers.",
         monetizationAngle = "Detects environmental transitions (office to commute).",
@@ -86,6 +100,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.intent.action.SCREEN_ON",
         peeRating = PeeChartRating.SIP_OF_WATER,
+        subjectEmoji = "📱",
+        compositeGlyph = "🙂📱",
         plainTrigger = "Display turned on (power button pressed or ambient lift-to-wake).",
         legitimateUse = "Resuming lightweight rendering, checking notification alerts.",
         monetizationAngle = "Tracks daily phone pickup frequency, sleep latency, and screen wake cycles.",
@@ -95,6 +111,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.intent.action.BATTERY_CHANGED",
         peeRating = PeeChartRating.RAISED_EYEBROW,
+        subjectEmoji = "🔋",
+        compositeGlyph = "😐🔋",
         plainTrigger = "Battery percentage, charging status, temperature, or voltage changed.",
         legitimateUse = "Battery status monitors, deferring heavy sync until plugged in.",
         monetizationAngle = "Ride-hailing dynamic surge pricing (charging higher rates when battery is under 5%), battery health fingerprinting.",
@@ -103,6 +121,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.intent.action.ACTION_POWER_CONNECTED",
         peeRating = PeeChartRating.RAISED_EYEBROW,
+        subjectEmoji = "🔋",
+        compositeGlyph = "😐🔋",
         plainTrigger = "Phone connected to charger (USB cable or wireless charging pad).",
         legitimateUse = "Triggering background backup, indexing, photo synchronization.",
         monetizationAngle = "Infers nighttime sleep routines, car dock commutes, or desk arrival.",
@@ -112,14 +132,18 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.bluetooth.device.action.ACL_CONNECTED",
         peeRating = PeeChartRating.CROSSED_LEGS,
+        subjectEmoji = "🎧",
+        compositeGlyph = "😬🎧",
         plainTrigger = "Bluetooth low-level link established with an external peripheral.",
-        legitimateUse = "Smartwatch, earbuds, hearing aid, or car infotainment sync.",
+        legitimateUse = "Smartwatch, earbuds (e.g. Soundcore C30i), hearing aid, or car infotainment sync.",
         monetizationAngle = "Infers high-value hardware ownership (AirPods, Tesla, Garmin) and car presence.",
         isAudhdNoise = false
     ),
     BroadcastCatalogItem(
         action = "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
         peeRating = PeeChartRating.CROSSED_LEGS,
+        subjectEmoji = "📸",
+        compositeGlyph = "😬📸",
         plainTrigger = "A new media file (photo, video, screenshot, or download) was written to disk.",
         legitimateUse = "Gallery apps indexing new camera photos.",
         monetizationAngle = "Signals camera usage, receipt downloads, or screenshots of competitor apps.",
@@ -128,6 +152,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.intent.action.USER_PRESENT",
         peeRating = PeeChartRating.CROSSED_LEGS,
+        subjectEmoji = "🔓",
+        compositeGlyph = "😬🔓",
         plainTrigger = "User unlocked the device via fingerprint, PIN, pattern, or face unlock.",
         legitimateUse = "Triggering deferred push notifications and foreground tasks.",
         monetizationAngle = "Measures exact attentive eyeball sessions and immediate intent.",
@@ -137,6 +163,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.net.wifi.SCAN_RESULTS",
         peeRating = PeeChartRating.HARD_SQUINCH,
+        subjectEmoji = "📶",
+        compositeGlyph = "😖📶",
         plainTrigger = "Wi-Fi scan completed; visible BSSIDs and signal strengths updated.",
         legitimateUse = "Selecting the best Wi-Fi access point or enterprise network handoff.",
         monetizationAngle = "Fine indoor triangulation: pinpoints which aisle in a store, conference booth, or restroom stall you are in without GPS.",
@@ -145,6 +173,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.intent.action.NEW_OUTGOING_CALL",
         peeRating = PeeChartRating.HARD_SQUINCH,
+        subjectEmoji = "📞",
+        compositeGlyph = "😖📞",
         plainTrigger = "A phone call is being dialed out.",
         legitimateUse = "VoIP dialer rerouting, enterprise call management.",
         monetizationAngle = "Competitor intelligence, financial/insurance broker interception, call telemetry.",
@@ -153,6 +183,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.location.PROVIDERS_CHANGED",
         peeRating = PeeChartRating.HARD_SQUINCH,
+        subjectEmoji = "📍",
+        compositeGlyph = "😖📍",
         plainTrigger = "GPS or network location provider was toggled on or off.",
         legitimateUse = "Navigation apps warning the user that location services are disabled.",
         monetizationAngle = "Detects location evasive behaviors and privacy-seeking states.",
@@ -162,6 +194,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "net.artkitty.telemeowtrics.UNPROTECTED_LEAK",
         peeRating = PeeChartRating.FULL_SIREN,
+        subjectEmoji = "🪪",
+        compositeGlyph = "🚨🪪",
         plainTrigger = "Implicit intent with no component restriction carrying sensitive extras.",
         legitimateUse = "None. Malformed or dangerous architectural anti-pattern.",
         monetizationAngle = "Cross-app snooping, session token hijacking, credential scraping.",
@@ -170,6 +204,8 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
     BroadcastCatalogItem(
         action = "android.provider.Telephony.SMS_RECEIVED",
         peeRating = PeeChartRating.FULL_SIREN,
+        subjectEmoji = "🪪",
+        compositeGlyph = "🚨🪪",
         plainTrigger = "Incoming SMS message received.",
         legitimateUse = "Default SMS app, 2FA autofill verification.",
         monetizationAngle = "2FA code interception, personal message scraping, financial transaction detection.",
@@ -179,7 +215,7 @@ val DEFAULT_BROADCAST_ITEMS = listOf(
 
 /**
  * Broadcast X-Ray Screen
- * Displays real-time and cataloged system broadcasts, annotated with Pee Chart privacy badges,
+ * Displays real-time and cataloged system broadcasts, annotated with Composite Pee Chart badges,
  * trigger explanations, and monetization threat breakdowns.
  */
 @Composable
@@ -223,7 +259,7 @@ fun BroadcastXRayScreen(
                     color = Color.White
                 )
                 Text(
-                    text = "Pee Chart Privacy Scale & Leak Radar",
+                    text = "Composite Glyph Privacy Scale & Leak Radar",
                     fontSize = 12.sp,
                     color = Color(0xFFC4B5FD)
                 )
@@ -265,13 +301,21 @@ fun BroadcastXRayScreen(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Quick Tier Filter Chips
+        // Quick Tier Filter Chips with sample composite glyphs
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             PeeChartRating.entries.forEach { rating ->
                 val isSelected = selectedTierFilter == rating.tier
+                val sampleSubject = when (rating) {
+                    PeeChartRating.SNEEZE -> "⌚"
+                    PeeChartRating.SIP_OF_WATER -> "🎧"
+                    PeeChartRating.RAISED_EYEBROW -> "🔋"
+                    PeeChartRating.CROSSED_LEGS -> "🎧"
+                    PeeChartRating.HARD_SQUINCH -> "📶"
+                    PeeChartRating.FULL_SIREN -> "🪪"
+                }
                 Box(
                     modifier = Modifier
                         .background(
@@ -289,7 +333,7 @@ fun BroadcastXRayScreen(
                         .padding(horizontal = 6.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        text = "${rating.emoji} T${rating.tier}",
+                        text = "${rating.emoji}$sampleSubject T${rating.tier}",
                         fontSize = 11.sp,
                         color = if (isSelected) rating.badgeColor else Color.LightGray,
                         fontWeight = FontWeight.Bold
@@ -316,7 +360,7 @@ fun BroadcastXRayScreen(
 }
 
 /**
- * Individual Broadcast X-Ray Card with expandable leak analysis.
+ * Individual Broadcast X-Ray Card with expandable leak analysis and prominent composite glyph.
  */
 @Composable
 fun BroadcastXRayCard(
@@ -338,15 +382,28 @@ fun BroadcastXRayCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = item.action.substringAfterLast("."),
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp,
-                fontFamily = FontFamily.Monospace,
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = item.compositeGlyph,
+                    fontSize = 16.sp
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = item.action.substringAfterLast("."),
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    fontFamily = FontFamily.Monospace
+                )
+            }
+            PeeChartBadge(
+                rating = item.peeRating,
+                subjectEmoji = item.subjectEmoji,
+                compact = true
             )
-            PeeChartBadge(rating = item.peeRating, compact = true)
         }
 
         Spacer(modifier = Modifier.height(4.dp))

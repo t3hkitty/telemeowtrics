@@ -1,18 +1,23 @@
 package net.artkitty.telemeowtrics.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import java.io.File
+import android.graphics.BitmapFactory
 
 /**
  * PeeChartRating — 6-Tier Privacy Rating Scale (pee_tier: 0..5)
@@ -82,6 +87,7 @@ enum class PeeChartRating(
         fun fromAction(action: String): PeeChartRating {
             return when {
                 action.contains("TIME_TICK") || 
+                action.contains("TIME_SET") || 
                 action.contains("CONFIGURATION_CHANGED") || 
                 action.contains("CLOSE_SYSTEM_DIALOGS") || 
                 action.contains("LOCALE_CHANGED") ||
@@ -113,19 +119,77 @@ enum class PeeChartRating(
                 else -> SNEEZE
             }
         }
+
+        fun subjectEmojiForAction(action: String): String {
+            return when {
+                action.contains("TIME_TICK") || action.contains("TIME_SET") || action.contains("TIMEZONE_CHANGED") -> "⌚"
+                action.contains("CONFIGURATION_CHANGED") -> "📐"
+                action.contains("CLOSE_SYSTEM_DIALOGS") -> "🚪"
+                action.contains("LOCALE_CHANGED") -> "🌐"
+                action.contains("HEADSET_PLUG") || action.contains("AUDIO_BECOMING_NOISY") || action.contains("ACL_CONNECTED") || action.contains("ACL_DISCONNECTED") -> "🎧"
+                action.contains("SCREEN_ON") || action.contains("SCREEN_OFF") -> "📱"
+                action.contains("BATTERY_CHANGED") || action.contains("ACTION_POWER_CONNECTED") || action.contains("ACTION_POWER_DISCONNECTED") -> "🔋"
+                action.contains("DEVICE_STORAGE_LOW") -> "💾"
+                action.contains("MEDIA_SCANNER_SCAN_FILE") -> "📸"
+                action.contains("USER_PRESENT") -> "🔓"
+                action.contains("WIFI_STATE_CHANGED") || action.contains("SCAN_RESULTS") -> "📶"
+                action.contains("NEW_OUTGOING_CALL") -> "📞"
+                action.contains("PROVIDERS_CHANGED") -> "📍"
+                action.contains("UNPROTECTED_LEAK") || action.contains("SMS_RECEIVED") -> "🪪"
+                else -> "📡"
+            }
+        }
+
+        fun resolveCompositeGlyph(action: String): String {
+            val rating = fromAction(action)
+            val subject = subjectEmojiForAction(action)
+            return "${rating.emoji}${subject}"
+        }
     }
 }
 
 /**
- * Visual Pee Chart Badge Component
- * Kawaiian Plumpitude style with colored rounded pill and contrasting border.
+ * KitStickerStudio Badge Hook Resolver
+ * Resolves local fused sticker PNGs from the vault (.vaultr/stickers/<glyph>.png or KitStickerStudio exports)
+ */
+object KitStickerStudioResolver {
+    private val stickerCacheDirs = listOf(
+        "/sdcard/Documents/Vault/.vaultr/stickers",
+        "/sdcard/Documents/KitStickerStudio/badges",
+        "M:/meow-vault/.vaultr/stickers"
+    )
+
+    fun resolveStickerFile(compositeGlyph: String): File? {
+        val safeName = compositeGlyph.replace(Regex("[^a-zA-Z0-9_\\-\\u0080-\\uFFFF]"), "_")
+        for (dir in stickerCacheDirs) {
+            val candidate = File(dir, "$safeName.png")
+            if (candidate.exists() && candidate.canRead()) {
+                return candidate
+            }
+        }
+        return null
+    }
+}
+
+/**
+ * Visual Composite Pee Chart Badge Component
+ * Renders the "${peeEmoji}${subjectEmoji}" composite glyph (or fused KitStickerStudio PNG if available).
  */
 @Composable
 fun PeeChartBadge(
     rating: PeeChartRating,
     modifier: Modifier = Modifier,
+    subjectEmoji: String? = null,
     compact: Boolean = false
 ) {
+    val composite = remember(rating, subjectEmoji) {
+        if (subjectEmoji != null) "${rating.emoji}$subjectEmoji" else rating.emoji
+    }
+
+    val stickerFile = remember(composite) {
+        KitStickerStudioResolver.resolveStickerFile(composite)
+    }
+
     Row(
         modifier = modifier
             .background(
@@ -141,10 +205,28 @@ fun PeeChartBadge(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = rating.emoji,
-            fontSize = if (compact) 12.sp else 14.sp
-        )
+        if (stickerFile != null) {
+            val bitmap = remember(stickerFile) {
+                BitmapFactory.decodeFile(stickerFile.absolutePath)?.asImageBitmap()
+            }
+            if (bitmap != null) {
+                Image(
+                    bitmap = bitmap,
+                    contentDescription = composite,
+                    modifier = Modifier.size(if (compact) 16.dp else 20.dp)
+                )
+            } else {
+                Text(
+                    text = composite,
+                    fontSize = if (compact) 12.sp else 14.sp
+                )
+            }
+        } else {
+            Text(
+                text = composite,
+                fontSize = if (compact) 12.sp else 14.sp
+            )
+        }
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = "T${rating.tier}: ${rating.label}",

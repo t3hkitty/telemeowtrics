@@ -1,15 +1,34 @@
 # broadcast_catalog.yaml — Android Broadcast Privacy & Noise Catalog
-# Schema version: 1.0.0
+# Schema version: 1.1.0
 # Privacy Rating: Pee Chart Scale (pee_tier: 0..5)
-# 0: Sneeze (Innocuous OS heartbeat / benign state)
-# 1: Sip of Water (Low concern / user interaction or peripheral state)
-# 2: Raised Eyebrow (Moderate / power, battery, storage, dock state)
-# 3: Crossed Legs (Personal / Bluetooth ACL, file scanner, screen unlock)
-# 4: Hard Squinch (Baseline: "GMaps knows you're peeing" - Wi-Fi/Cell scan, outgoing call, location providers)
-# 5: Full Siren (Critical leak - sensitive unprotected implicit broadcasts carrying private extras)
+# Composite Glyph Pairing: composite_glyph = "${pee_emoji}${subject_emoji}"
+#
+# Pee Tiers:
+# 0: 🤧 Sneeze (Innocuous OS heartbeat / benign state)
+# 1: 🙂 Sip of Water (Low concern / user interaction or peripheral state)
+# 2: 😐 Raised Eyebrow (Moderate / power, battery, storage, dock state)
+# 3: 😬 Crossed Legs (Personal / Bluetooth ACL, file scanner, screen unlock)
+# 4: 😖 Hard Squinch (Baseline: "GMaps knows you're peeing" - Wi-Fi/Cell scan, outgoing call, location providers)
+# 5: 🚨 Full Siren (Critical leak - sensitive unprotected implicit broadcasts carrying private extras)
+#
+# Subject Emojis:
+# ⌚ Clock / Tick / Timezone
+# 📐 Display / Configuration / Geometry
+# 🚪 Dialog / Dismiss / Shell
+# 🌐 Locale / Language
+# 🎧 Audio / Headset / Bluetooth Audio
+# 📱 Display Screen Wake / Lock
+# 🔋 Battery / Power / Charging
+# 💾 Storage / Disk
+# 📸 Media Scanner / Photo / Screenshot
+# 🔓 User Present / Keyguard Unlock
+# 📶 Wi-Fi / Radio / Cell Network Scan
+# 📞 Outgoing Call / Telecom
+# 📍 Location Provider / GPS Triangulation
+# 🪪 Identity / Sensitive Extras / SMS Token
 
-catalog_version: "20261130-1530"
-updated_at: "2026-11-30T15:30:00-08:00"
+catalog_version: "20261130-1545"
+updated_at: "2026-11-30T15:45:00-08:00"
 
 broadcasts:
   # =========================================================================
@@ -18,6 +37,8 @@ broadcasts:
   - action: "android.intent.action.TIME_TICK"
     pee_tier: 0
     emoji: "🤧"
+    subject_emoji: "⌚"
+    composite_glyph: "🤧⌚"
     tier_label: "Sneeze"
     badge_color: "#10B981" # Mint/Emerald Green
     plain_trigger: "The system clock ticked forward by one minute."
@@ -25,9 +46,23 @@ broadcasts:
     monetization_angle: "Very low. Used by background SDKs only as a heartbeat keeper to wake up telemetry collection routines."
     audhd_noise: true
 
+  - action: "android.intent.action.TIME_SET"
+    pee_tier: 0
+    emoji: "🤧"
+    subject_emoji: "⌚"
+    composite_glyph: "🤧⌚"
+    tier_label: "Sneeze"
+    badge_color: "#10B981"
+    plain_trigger: "The user manually adjusted the device clock time."
+    legitimate_use: "Recalibrating schedule timers and wall-clock alarms."
+    monetization_angle: "Negligible. Can detect user testing time-limited free-trial gates."
+    audhd_noise: true
+
   - action: "android.intent.action.CONFIGURATION_CHANGED"
     pee_tier: 0
     emoji: "🤧"
+    subject_emoji: "📐"
+    composite_glyph: "🤧📐"
     tier_label: "Sneeze"
     badge_color: "#10B981"
     plain_trigger: "Device orientation flipped (portrait/landscape) or font scale / display density changed."
@@ -38,6 +73,8 @@ broadcasts:
   - action: "android.intent.action.CLOSE_SYSTEM_DIALOGS"
     pee_tier: 0
     emoji: "🤧"
+    subject_emoji: "🚪"
+    composite_glyph: "🤧🚪"
     tier_label: "Sneeze"
     badge_color: "#10B981"
     plain_trigger: "User pressed the Home button or opened the Recent Apps overview, dismissing system dialogs."
@@ -48,6 +85,8 @@ broadcasts:
   - action: "android.intent.action.LOCALE_CHANGED"
     pee_tier: 0
     emoji: "🤧"
+    subject_emoji: "🌐"
+    composite_glyph: "🤧🌐"
     tier_label: "Sneeze"
     badge_color: "#10B981"
     plain_trigger: "The user switched the default language or regional formatting in Android Settings."
@@ -58,6 +97,8 @@ broadcasts:
   - action: "android.intent.action.TIMEZONE_CHANGED"
     pee_tier: 0
     emoji: "🤧"
+    subject_emoji: "⌚"
+    composite_glyph: "🤧⌚"
     tier_label: "Sneeze"
     badge_color: "#10B981"
     plain_trigger: "System timezone changed (e.g., flight landing or DST shift)."
@@ -71,6 +112,8 @@ broadcasts:
   - action: "android.intent.action.HEADSET_PLUG"
     pee_tier: 1
     emoji: "🙂"
+    subject_emoji: "🎧"
+    composite_glyph: "🙂🎧"
     tier_label: "Sip of Water"
     badge_color: "#14B8A6" # Teal
     plain_trigger: "Wired headphones or AUX cable plugged in or unplugged."
@@ -81,6 +124,8 @@ broadcasts:
   - action: "android.media.AUDIO_BECOMING_NOISY"
     pee_tier: 1
     emoji: "🙂"
+    subject_emoji: "🎧"
+    composite_glyph: "🙂🎧"
     tier_label: "Sip of Water"
     badge_color: "#14B8A6"
     plain_trigger: "Audio route disconnected (headphones unplugged while playing music)."
@@ -91,6 +136,8 @@ broadcasts:
   - action: "android.intent.action.SCREEN_ON"
     pee_tier: 1
     emoji: "🙂"
+    subject_emoji: "📱"
+    composite_glyph: "🙂📱"
     tier_label: "Sip of Water"
     badge_color: "#14B8A6"
     plain_trigger: "Display turned on (power button pressed or ambient lift-to-wake)."
@@ -101,6 +148,8 @@ broadcasts:
   - action: "android.intent.action.SCREEN_OFF"
     pee_tier: 1
     emoji: "🙂"
+    subject_emoji: "📱"
+    composite_glyph: "🙂📱"
     tier_label: "Sip of Water"
     badge_color: "#14B8A6"
     plain_trigger: "Display turned off (device locked or timed out)."
@@ -114,6 +163,8 @@ broadcasts:
   - action: "android.intent.action.BATTERY_CHANGED"
     pee_tier: 2
     emoji: "😐"
+    subject_emoji: "🔋"
+    composite_glyph: "😐🔋"
     tier_label: "Raised Eyebrow"
     badge_color: "#F59E0B" # Amber / Lavender-Yellow
     plain_trigger: "Battery percentage, charging status, temperature, or voltage changed."
@@ -124,6 +175,8 @@ broadcasts:
   - action: "android.intent.action.ACTION_POWER_CONNECTED"
     pee_tier: 2
     emoji: "😐"
+    subject_emoji: "🔋"
+    composite_glyph: "😐🔋"
     tier_label: "Raised Eyebrow"
     badge_color: "#F59E0B"
     plain_trigger: "Phone connected to charger (USB cable or wireless charging pad)."
@@ -134,6 +187,8 @@ broadcasts:
   - action: "android.intent.action.ACTION_POWER_DISCONNECTED"
     pee_tier: 2
     emoji: "😐"
+    subject_emoji: "🔋"
+    composite_glyph: "😐🔋"
     tier_label: "Raised Eyebrow"
     badge_color: "#F59E0B"
     plain_trigger: "Phone unplugged from charger."
@@ -144,6 +199,8 @@ broadcasts:
   - action: "android.intent.action.DEVICE_STORAGE_LOW"
     pee_tier: 2
     emoji: "😐"
+    subject_emoji: "💾"
+    composite_glyph: "😐💾"
     tier_label: "Raised Eyebrow"
     badge_color: "#F59E0B"
     plain_trigger: "Internal flash storage is almost completely full."
@@ -157,16 +214,20 @@ broadcasts:
   - action: "android.bluetooth.device.action.ACL_CONNECTED"
     pee_tier: 3
     emoji: "😬"
+    subject_emoji: "🎧"
+    composite_glyph: "😬🎧"
     tier_label: "Crossed Legs"
     badge_color: "#F97316" # Orange
     plain_trigger: "Bluetooth low-level link established with an external peripheral."
-    legitimate_use: "Smartwatch, earbuds, hearing aid, or car infotainment sync."
+    legitimate_use: "Smartwatch, earbuds (e.g. Soundcore C30i), hearing aid, or car infotainment sync."
     monetization_angle: "Infers high-value hardware ownership (AirPods, Tesla, Garmin) and car presence."
     audhd_noise: false
 
   - action: "android.bluetooth.device.action.ACL_DISCONNECTED"
     pee_tier: 3
     emoji: "😬"
+    subject_emoji: "🎧"
+    composite_glyph: "😬🎧"
     tier_label: "Crossed Legs"
     badge_color: "#F97316"
     plain_trigger: "Bluetooth peripheral disconnected or went out of range."
@@ -177,6 +238,8 @@ broadcasts:
   - action: "android.intent.action.MEDIA_SCANNER_SCAN_FILE"
     pee_tier: 3
     emoji: "😬"
+    subject_emoji: "📸"
+    composite_glyph: "😬📸"
     tier_label: "Crossed Legs"
     badge_color: "#F97316"
     plain_trigger: "A new media file (photo, video, screenshot, or download) was written to disk."
@@ -187,6 +250,8 @@ broadcasts:
   - action: "android.intent.action.USER_PRESENT"
     pee_tier: 3
     emoji: "😬"
+    subject_emoji: "🔓"
+    composite_glyph: "😬🔓"
     tier_label: "Crossed Legs"
     badge_color: "#F97316"
     plain_trigger: "User unlocked the device via fingerprint, PIN, pattern, or face unlock."
@@ -200,6 +265,8 @@ broadcasts:
   - action: "android.net.wifi.WIFI_STATE_CHANGED"
     pee_tier: 4
     emoji: "😖"
+    subject_emoji: "📶"
+    composite_glyph: "😖📶"
     tier_label: "Hard Squinch"
     badge_color: "#EF4444" # Coral / Red
     plain_trigger: "Wi-Fi radio turned on, off, enabled, or disabled."
@@ -210,6 +277,8 @@ broadcasts:
   - action: "android.net.wifi.SCAN_RESULTS"
     pee_tier: 4
     emoji: "😖"
+    subject_emoji: "📶"
+    composite_glyph: "😖📶"
     tier_label: "Hard Squinch"
     badge_color: "#EF4444"
     plain_trigger: "Wi-Fi scan completed; visible BSSIDs and signal strengths updated."
@@ -220,6 +289,8 @@ broadcasts:
   - action: "android.intent.action.NEW_OUTGOING_CALL"
     pee_tier: 4
     emoji: "😖"
+    subject_emoji: "📞"
+    composite_glyph: "😖📞"
     tier_label: "Hard Squinch"
     badge_color: "#EF4444"
     plain_trigger: "A phone call is being dialed out."
@@ -230,6 +301,8 @@ broadcasts:
   - action: "android.location.PROVIDERS_CHANGED"
     pee_tier: 4
     emoji: "😖"
+    subject_emoji: "📍"
+    composite_glyph: "😖📍"
     tier_label: "Hard Squinch"
     badge_color: "#EF4444"
     plain_trigger: "GPS or network location provider was toggled on or off."
@@ -243,6 +316,8 @@ broadcasts:
   - action: "net.artkitty.telemeowtrics.UNPROTECTED_LEAK"
     pee_tier: 5
     emoji: "🚨"
+    subject_emoji: "🪪"
+    composite_glyph: "🚨🪪"
     tier_label: "Full Siren"
     badge_color: "#991B1B" # Deep Crimson
     plain_trigger: "Implicit intent with no component restriction carrying sensitive extras (tokens, passwords, clipboard, or GPS)."
@@ -253,6 +328,8 @@ broadcasts:
   - action: "android.provider.Telephony.SMS_RECEIVED"
     pee_tier: 5
     emoji: "🚨"
+    subject_emoji: "🪪"
+    composite_glyph: "🚨🪪"
     tier_label: "Full Siren"
     badge_color: "#991B1B"
     plain_trigger: "Incoming SMS message received."

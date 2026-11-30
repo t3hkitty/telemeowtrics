@@ -24,6 +24,8 @@ data class BetterIfRule(
     val id: String,
     val targetBroadcastAction: String,
     val peeRating: PeeChartRating,
+    val subjectEmoji: String,
+    val compositeGlyph: String,
     val conditionLabel: String,
     val reactionAction: String,
     var isEnabled: Boolean = true
@@ -48,6 +50,8 @@ fun BetterIfsScreen(
                 id = "rule-1",
                 targetBroadcastAction = "android.net.wifi.SCAN_RESULTS",
                 peeRating = PeeChartRating.HARD_SQUINCH,
+                subjectEmoji = "📶",
+                compositeGlyph = "😖📶",
                 conditionLabel = "IF WiFi scan detects commercial BSSID",
                 reactionAction = "THEN Spoof random MAC & fire #restroom somatic alert",
                 isEnabled = true
@@ -56,6 +60,8 @@ fun BetterIfsScreen(
                 id = "rule-2",
                 targetBroadcastAction = "android.bluetooth.device.action.ACL_DISCONNECTED",
                 peeRating = PeeChartRating.CROSSED_LEGS,
+                subjectEmoji = "🎧",
+                compositeGlyph = "😬🎧",
                 conditionLabel = "IF Car Bluetooth disconnects",
                 reactionAction = "THEN Auto-log parking timestamp & start sensory calm timer",
                 isEnabled = true
@@ -64,6 +70,8 @@ fun BetterIfsScreen(
                 id = "rule-3",
                 targetBroadcastAction = "android.intent.action.BATTERY_CHANGED",
                 peeRating = PeeChartRating.RAISED_EYEBROW,
+                subjectEmoji = "🔋",
+                compositeGlyph = "😐🔋",
                 conditionLabel = "IF Battery drops below 5%",
                 reactionAction = "THEN Mask battery percentage from ride-hailing apps",
                 isEnabled = false
@@ -72,6 +80,8 @@ fun BetterIfsScreen(
                 id = "rule-4",
                 targetBroadcastAction = "android.intent.action.TIME_TICK",
                 peeRating = PeeChartRating.SNEEZE,
+                subjectEmoji = "⌚",
+                compositeGlyph = "🤧⌚",
                 conditionLabel = "IF Minute tick occurs while in Deep Work",
                 reactionAction = "THEN Discard telemetry & suppress CPU wake lock",
                 isEnabled = true
@@ -105,7 +115,7 @@ fun BetterIfsScreen(
                     color = Color.White
                 )
                 Text(
-                    text = "Broadcast Event Triggers & Privacy Interceptors",
+                    text = "Composite Glyph Event Triggers & Privacy Interceptors",
                     fontSize = 12.sp,
                     color = Color(0xFFC4B5FD)
                 )
@@ -172,6 +182,9 @@ fun BetterIfsScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         // Quick Rule Creator Box
+        val resolvedSubject = PeeChartRating.subjectEmojiForAction(selectedAction)
+        val resolvedGlyph = PeeChartRating.resolveCompositeGlyph(selectedAction)
+
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -179,16 +192,23 @@ fun BetterIfsScreen(
                 .border(1.dp, Color(0xFF8B5CF6).copy(alpha = 0.5f), RoundedCornerShape(16.dp))
                 .padding(14.dp)
         ) {
-            Text(
-                text = "➕ Quick Interceptor: $selectedAction",
-                color = Color.White,
-                fontSize = 12.sp,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(4.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(text = resolvedGlyph, fontSize = 16.sp)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "Quick Interceptor: ${selectedAction.substringAfterLast('.')}",
+                    color = Color.White,
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            Spacer(modifier = Modifier.height(6.dp))
             PeeChartBadge(
                 rating = PeeChartRating.fromAction(selectedAction),
+                subjectEmoji = resolvedSubject,
                 compact = true
             )
             Spacer(modifier = Modifier.height(8.dp))
@@ -199,6 +219,8 @@ fun BetterIfsScreen(
                             id = "rule-${System.currentTimeMillis()}",
                             targetBroadcastAction = selectedAction,
                             peeRating = PeeChartRating.fromAction(selectedAction),
+                            subjectEmoji = resolvedSubject,
+                            compositeGlyph = resolvedGlyph,
                             conditionLabel = "IF ${selectedAction.substringAfterLast('.')}",
                             reactionAction = "THEN Log to daily [YYYYMMDD]_telemeowtrics.md & vibrate",
                             isEnabled = true
@@ -209,7 +231,7 @@ fun BetterIfsScreen(
                 shape = RoundedCornerShape(8.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8B5CF6))
             ) {
-                Text("Arm Interceptor Rule", fontSize = 12.sp, color = Color.White)
+                Text("Arm Interceptor Rule ($resolvedGlyph)", fontSize = 12.sp, color = Color.White)
             }
         }
     }
@@ -234,15 +256,28 @@ fun BetterIfRuleCard(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = rule.targetBroadcastAction.substringAfterLast("."),
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp,
-                fontFamily = FontFamily.Monospace,
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = rule.compositeGlyph,
+                    fontSize = 16.sp
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = rule.targetBroadcastAction.substringAfterLast("."),
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.sp,
+                    fontFamily = FontFamily.Monospace
+                )
+            }
+            PeeChartBadge(
+                rating = rule.peeRating,
+                subjectEmoji = rule.subjectEmoji,
+                compact = true
             )
-            PeeChartBadge(rating = rule.peeRating, compact = true)
         }
 
         Spacer(modifier = Modifier.height(6.dp))
