@@ -1,0 +1,178 @@
+# broadcast_catalog.yaml — Android Broadcast Privacy & Noise Catalog
+# Schema version: 1.2.0
+# Privacy Rating: Pee Chart Scale (pee_tier: 0..5)
+# Pure Unicode Composite Glyph Pairing: composite_glyph = "${pee_emoji}${subject_emoji}"
+
+catalog_version: "20261130-1600"
+updated_at: "2026-11-30T16:00:00-08:00"
+
+broadcasts:
+  # =========================================================================
+  # TIER 0: 🤧 Sneeze (Innocuous OS Heartbeats)
+  # =========================================================================
+  - action: "android.intent.action.TIME_TICK"
+    plain_title: "Minute Clock Tick"
+    pee_tier: 0
+    pee_emoji: "🤧"
+    subject_emoji: "⌚"
+    composite_glyph: "🤧⌚"
+    cooldown_minutes: 5
+    common_triggers: "The system clock ticked forward by one minute."
+    legitimate_use_cases: "Alarm clocks, lockscreen digital clocks, calendar widget refreshes."
+    commercial_monetization_vectors: "Used by ad SDKs as a heartbeat keeper to wake up telemetry collection routines and calculate app active sessions."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_smart_allowlist"
+
+  - action: "android.intent.action.CONFIGURATION_CHANGED"
+    plain_title: "Configuration Changed"
+    pee_tier: 0
+    pee_emoji: "🤧"
+    subject_emoji: "📐"
+    composite_glyph: "🤧📐"
+    cooldown_minutes: 2
+    common_triggers: "Screen rotation flipped between portrait/landscape or font size scale was adjusted."
+    legitimate_use_cases: "Apps adjusting responsive layout constraints, column count, or theme contrast."
+    commercial_monetization_vectors: "Device fingerprinting vector combined with screen dimensions and DPI."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_smart_allowlist"
+
+  # =========================================================================
+  # TIER 1: 🙂 Sip of Water (Low Concern / Peripheral & Audio Routes)
+  # =========================================================================
+  - action: "android.intent.action.HEADSET_PLUG"
+    plain_title: "Headset Plugged/Unplugged"
+    pee_tier: 1
+    pee_emoji: "🙂"
+    subject_emoji: "🎧"
+    composite_glyph: "🙂🎧"
+    cooldown_minutes: 0
+    common_triggers: "Wired headphones or 3.5mm AUX jack connected or disconnected."
+    legitimate_use_cases: "Music and podcast players pausing playback or redirecting audio channels."
+    commercial_monetization_vectors: "Infers commuting status, private listening sessions, or car AUX connection."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "index_zettel_zip"
+
+  - action: "android.media.AUDIO_BECOMING_NOISY"
+    plain_title: "Audio Becoming Noisy"
+    pee_tier: 1
+    pee_emoji: "🙂"
+    subject_emoji: "🎧"
+    composite_glyph: "🙂🎧"
+    cooldown_minutes: 0
+    common_triggers: "Audio output route disconnected while audio playback is active."
+    legitimate_use_cases: "Mandatory standard compliance: pausing audio playback to avoid blasting speakers in public."
+    commercial_monetization_vectors: "Detects environmental transitions (office to commute)."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_smart_allowlist"
+
+  # =========================================================================
+  # TIER 2: 😐 Raised Eyebrow (Moderate / Battery & Power State)
+  # =========================================================================
+  - action: "android.intent.action.BATTERY_CHANGED"
+    plain_title: "Battery Level Changed"
+    pee_tier: 2
+    pee_emoji: "😐"
+    subject_emoji: "🔋"
+    composite_glyph: "😐🔋"
+    cooldown_minutes: 10
+    common_triggers: "Battery percentage, charging state, temperature, or voltage updated."
+    legitimate_use_cases: "Battery monitors, postponing cloud synchronization jobs until charging."
+    commercial_monetization_vectors: "Ride-hailing dynamic surge pricing (charging higher fares when battery drops under 5%), battery decay fingerprinting."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
+
+  - action: "android.intent.action.ACTION_POWER_CONNECTED"
+    plain_title: "Power Connected"
+    pee_tier: 2
+    pee_emoji: "😐"
+    subject_emoji: "🔋"
+    composite_glyph: "😐🔋"
+    cooldown_minutes: 0
+    common_triggers: "Phone plugged into USB charger, AC adapter, or wireless charging pad."
+    legitimate_use_cases: "Starting background backup, photo indexing, or downloading offline map packs."
+    commercial_monetization_vectors: "Infers bedtime routines, arrival at home/work desk, or car dock presence."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "index_zettel_zip"
+
+  # =========================================================================
+  # TIER 3: 😬 Crossed Legs (Personal / Device Pairing & Local Storage)
+  # =========================================================================
+  - action: "android.bluetooth.device.action.ACL_CONNECTED"
+    plain_title: "Bluetooth Device Connected"
+    pee_tier: 3
+    pee_emoji: "😬"
+    subject_emoji: "🎧"
+    composite_glyph: "😬🎧"
+    cooldown_minutes: 0
+    common_triggers: "Bluetooth low-level link established with earbuds, smartwatch, or car audio."
+    legitimate_use_cases: "Audio players, wearable fitness trackers, hands-free calling systems."
+    commercial_monetization_vectors: "Detects luxury device ownership (AirPods, Tesla, Garmin) and vehicle presence."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
+      - "index_zettel_zip"
+
+  - action: "android.intent.action.MEDIA_SCANNER_SCAN_FILE"
+    plain_title: "New Media File Added"
+    pee_tier: 3
+    pee_emoji: "😬"
+    subject_emoji: "📸"
+    composite_glyph: "😬📸"
+    cooldown_minutes: 0
+    common_triggers: "A new photo, video, screenshot, or download was written to storage."
+    legitimate_use_cases: "Photo gallery apps indexing newly taken camera photos."
+    commercial_monetization_vectors: "Detects camera shutter activity, financial invoice downloads, or competitor app screenshots."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
+
+  # =========================================================================
+  # TIER 4: 😖 Hard Squinch (Baseline: "GMaps knows you're peeing")
+  # =========================================================================
+  - action: "android.net.wifi.WIFI_STATE_CHANGED"
+    plain_title: "Wi-Fi State Changed"
+    pee_tier: 4
+    pee_emoji: "😖"
+    subject_emoji: "📶"
+    composite_glyph: "😖📶"
+    cooldown_minutes: 1
+    common_triggers: "Wi-Fi radio enabled, disabled, connecting, or disconnecting."
+    legitimate_use_cases: "Network diagnostics, automated power saver toggles."
+    commercial_monetization_vectors: "Detects departure from residential networks and connection to commercial hotspot portals."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
+
+  - action: "android.net.wifi.SCAN_RESULTS"
+    plain_title: "Wi-Fi Scan Results Available"
+    pee_tier: 4
+    pee_emoji: "😖"
+    subject_emoji: "📶"
+    composite_glyph: "😖📶"
+    cooldown_minutes: 2
+    common_triggers: "Wi-Fi scan completed; visible BSSIDs and signal strengths updated."
+    legitimate_use_cases: "Enterprise access point roaming, selecting strongest Wi-Fi connection."
+    commercial_monetization_vectors: "Fine indoor micro-triangulation: pinpoints which store aisle or restroom stall you are in without GPS."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
+
+  - action: "android.location.PROVIDERS_CHANGED"
+    plain_title: "Location Providers Changed"
+    pee_tier: 4
+    pee_emoji: "😖"
+    subject_emoji: "📍"
+    composite_glyph: "😖📍"
+    cooldown_minutes: 0
+    common_triggers: "GPS, Network, or Fused Location Provider was toggled on or off."
+    legitimate_use_cases: "Turn-by-turn navigation apps alerting the user that GPS is disabled."
+    commercial_monetization_vectors: "Detects location-evasive behaviors and privacy-seeking states."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"

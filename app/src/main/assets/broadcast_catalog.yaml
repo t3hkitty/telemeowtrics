@@ -1,338 +1,178 @@
 # broadcast_catalog.yaml — Android Broadcast Privacy & Noise Catalog
-# Schema version: 1.1.0
+# Schema version: 1.2.0
 # Privacy Rating: Pee Chart Scale (pee_tier: 0..5)
-# Composite Glyph Pairing: composite_glyph = "${pee_emoji}${subject_emoji}"
-#
-# Pee Tiers:
-# 0: 🤧 Sneeze (Innocuous OS heartbeat / benign state)
-# 1: 🙂 Sip of Water (Low concern / user interaction or peripheral state)
-# 2: 😐 Raised Eyebrow (Moderate / power, battery, storage, dock state)
-# 3: 😬 Crossed Legs (Personal / Bluetooth ACL, file scanner, screen unlock)
-# 4: 😖 Hard Squinch (Baseline: "GMaps knows you're peeing" - Wi-Fi/Cell scan, outgoing call, location providers)
-# 5: 🚨 Full Siren (Critical leak - sensitive unprotected implicit broadcasts carrying private extras)
-#
-# Subject Emojis:
-# ⌚ Clock / Tick / Timezone
-# 📐 Display / Configuration / Geometry
-# 🚪 Dialog / Dismiss / Shell
-# 🌐 Locale / Language
-# 🎧 Audio / Headset / Bluetooth Audio
-# 📱 Display Screen Wake / Lock
-# 🔋 Battery / Power / Charging
-# 💾 Storage / Disk
-# 📸 Media Scanner / Photo / Screenshot
-# 🔓 User Present / Keyguard Unlock
-# 📶 Wi-Fi / Radio / Cell Network Scan
-# 📞 Outgoing Call / Telecom
-# 📍 Location Provider / GPS Triangulation
-# 🪪 Identity / Sensitive Extras / SMS Token
+# Pure Unicode Composite Glyph Pairing: composite_glyph = "${pee_emoji}${subject_emoji}"
 
-catalog_version: "20261130-1545"
-updated_at: "2026-11-30T15:45:00-08:00"
+catalog_version: "20261130-1600"
+updated_at: "2026-11-30T16:00:00-08:00"
 
 broadcasts:
   # =========================================================================
-  # TIER 0: 🤧 Sneeze (Innocuous / Benign OS Heartbeats)
+  # TIER 0: 🤧 Sneeze (Innocuous OS Heartbeats)
   # =========================================================================
   - action: "android.intent.action.TIME_TICK"
+    plain_title: "Minute Clock Tick"
     pee_tier: 0
-    emoji: "🤧"
+    pee_emoji: "🤧"
     subject_emoji: "⌚"
     composite_glyph: "🤧⌚"
-    tier_label: "Sneeze"
-    badge_color: "#10B981" # Mint/Emerald Green
-    plain_trigger: "The system clock ticked forward by one minute."
-    legitimate_use: "Alarm clocks, system widgets, and lockscreen clock rendering updates."
-    monetization_angle: "Very low. Used by background SDKs only as a heartbeat keeper to wake up telemetry collection routines."
-    audhd_noise: true
-
-  - action: "android.intent.action.TIME_SET"
-    pee_tier: 0
-    emoji: "🤧"
-    subject_emoji: "⌚"
-    composite_glyph: "🤧⌚"
-    tier_label: "Sneeze"
-    badge_color: "#10B981"
-    plain_trigger: "The user manually adjusted the device clock time."
-    legitimate_use: "Recalibrating schedule timers and wall-clock alarms."
-    monetization_angle: "Negligible. Can detect user testing time-limited free-trial gates."
-    audhd_noise: true
+    cooldown_minutes: 5
+    common_triggers: "The system clock ticked forward by one minute."
+    legitimate_use_cases: "Alarm clocks, lockscreen digital clocks, calendar widget refreshes."
+    commercial_monetization_vectors: "Used by ad SDKs as a heartbeat keeper to wake up telemetry collection routines and calculate app active sessions."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_smart_allowlist"
 
   - action: "android.intent.action.CONFIGURATION_CHANGED"
+    plain_title: "Configuration Changed"
     pee_tier: 0
-    emoji: "🤧"
+    pee_emoji: "🤧"
     subject_emoji: "📐"
     composite_glyph: "🤧📐"
-    tier_label: "Sneeze"
-    badge_color: "#10B981"
-    plain_trigger: "Device orientation flipped (portrait/landscape) or font scale / display density changed."
-    legitimate_use: "Apps adjusting responsive layout constraints, column count, or theme contrast."
-    monetization_angle: "Negligible. Can be combined with screen dimensions for basic browser/canvas fingerprinting."
-    audhd_noise: true
-
-  - action: "android.intent.action.CLOSE_SYSTEM_DIALOGS"
-    pee_tier: 0
-    emoji: "🤧"
-    subject_emoji: "🚪"
-    composite_glyph: "🤧🚪"
-    tier_label: "Sneeze"
-    badge_color: "#10B981"
-    plain_trigger: "User pressed the Home button or opened the Recent Apps overview, dismissing system dialogs."
-    legitimate_use: "Dismissing transient modal dropdowns, tooltips, or popup windows."
-    monetization_angle: "Tracks session pause timestamps to gauge app switching habits."
-    audhd_noise: true
-
-  - action: "android.intent.action.LOCALE_CHANGED"
-    pee_tier: 0
-    emoji: "🤧"
-    subject_emoji: "🌐"
-    composite_glyph: "🤧🌐"
-    tier_label: "Sneeze"
-    badge_color: "#10B981"
-    plain_trigger: "The user switched the default language or regional formatting in Android Settings."
-    legitimate_use: "Reloading localized string resources, date formatters, and bidirectional RTL layouts."
-    monetization_angle: "Infers country and primary language for localized ad targeting."
-    audhd_noise: true
-
-  - action: "android.intent.action.TIMEZONE_CHANGED"
-    pee_tier: 0
-    emoji: "🤧"
-    subject_emoji: "⌚"
-    composite_glyph: "🤧⌚"
-    tier_label: "Sneeze"
-    badge_color: "#10B981"
-    plain_trigger: "System timezone changed (e.g., flight landing or DST shift)."
-    legitimate_use: "Calendar and clock recalculation."
-    monetization_angle: "Coarse regional transit tracking without requiring fine location permissions."
-    audhd_noise: true
+    cooldown_minutes: 2
+    common_triggers: "Screen rotation flipped between portrait/landscape or font size scale was adjusted."
+    legitimate_use_cases: "Apps adjusting responsive layout constraints, column count, or theme contrast."
+    commercial_monetization_vectors: "Device fingerprinting vector combined with screen dimensions and DPI."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_smart_allowlist"
 
   # =========================================================================
-  # TIER 1: 🙂 Sip of Water (Low / User Interaction & Audio Routes)
+  # TIER 1: 🙂 Sip of Water (Low Concern / Peripheral & Audio Routes)
   # =========================================================================
   - action: "android.intent.action.HEADSET_PLUG"
+    plain_title: "Headset Plugged/Unplugged"
     pee_tier: 1
-    emoji: "🙂"
+    pee_emoji: "🙂"
     subject_emoji: "🎧"
     composite_glyph: "🙂🎧"
-    tier_label: "Sip of Water"
-    badge_color: "#14B8A6" # Teal
-    plain_trigger: "Wired headphones or AUX cable plugged in or unplugged."
-    legitimate_use: "Audio players pausing playback or redirecting output channel."
-    monetization_angle: "Infers commuting state, private listening sessions, or desktop workstation docking."
-    audhd_noise: false
+    cooldown_minutes: 0
+    common_triggers: "Wired headphones or 3.5mm AUX jack connected or disconnected."
+    legitimate_use_cases: "Music and podcast players pausing playback or redirecting audio channels."
+    commercial_monetization_vectors: "Infers commuting status, private listening sessions, or car AUX connection."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "index_zettel_zip"
 
   - action: "android.media.AUDIO_BECOMING_NOISY"
+    plain_title: "Audio Becoming Noisy"
     pee_tier: 1
-    emoji: "🙂"
+    pee_emoji: "🙂"
     subject_emoji: "🎧"
     composite_glyph: "🙂🎧"
-    tier_label: "Sip of Water"
-    badge_color: "#14B8A6"
-    plain_trigger: "Audio route disconnected (headphones unplugged while playing music)."
-    legitimate_use: "Mandatory standard compliance: pausing audio playback to avoid blasting speakers in public."
-    monetization_angle: "Detects environmental transitions (office to commute)."
-    audhd_noise: false
-
-  - action: "android.intent.action.SCREEN_ON"
-    pee_tier: 1
-    emoji: "🙂"
-    subject_emoji: "📱"
-    composite_glyph: "🙂📱"
-    tier_label: "Sip of Water"
-    badge_color: "#14B8A6"
-    plain_trigger: "Display turned on (power button pressed or ambient lift-to-wake)."
-    legitimate_use: "Resuming lightweight rendering, checking notification alerts."
-    monetization_angle: "Tracks daily phone pickup frequency, sleep latency, and screen wake cycles."
-    audhd_noise: false
-
-  - action: "android.intent.action.SCREEN_OFF"
-    pee_tier: 1
-    emoji: "🙂"
-    subject_emoji: "📱"
-    composite_glyph: "🙂📱"
-    tier_label: "Sip of Water"
-    badge_color: "#14B8A6"
-    plain_trigger: "Display turned off (device locked or timed out)."
-    legitimate_use: "Freeing memory, suspending animations, entering low-power idle mode."
-    monetization_angle: "Calculates active attention span and idle intervals."
-    audhd_noise: false
+    cooldown_minutes: 0
+    common_triggers: "Audio output route disconnected while audio playback is active."
+    legitimate_use_cases: "Mandatory standard compliance: pausing audio playback to avoid blasting speakers in public."
+    commercial_monetization_vectors: "Detects environmental transitions (office to commute)."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_smart_allowlist"
 
   # =========================================================================
-  # TIER 2: 😐 Raised Eyebrow (Moderate / Power & System Resource Health)
+  # TIER 2: 😐 Raised Eyebrow (Moderate / Battery & Power State)
   # =========================================================================
   - action: "android.intent.action.BATTERY_CHANGED"
+    plain_title: "Battery Level Changed"
     pee_tier: 2
-    emoji: "😐"
+    pee_emoji: "😐"
     subject_emoji: "🔋"
     composite_glyph: "😐🔋"
-    tier_label: "Raised Eyebrow"
-    badge_color: "#F59E0B" # Amber / Lavender-Yellow
-    plain_trigger: "Battery percentage, charging status, temperature, or voltage changed."
-    legitimate_use: "Battery status monitors, deferring heavy sync until plugged into AC power."
-    monetization_angle: "Uber/Lyft dynamic surge pricing (charging higher rates when battery is under 5%), battery health fingerprinting."
-    audhd_noise: false
+    cooldown_minutes: 10
+    common_triggers: "Battery percentage, charging state, temperature, or voltage updated."
+    legitimate_use_cases: "Battery monitors, postponing cloud synchronization jobs until charging."
+    commercial_monetization_vectors: "Ride-hailing dynamic surge pricing (charging higher fares when battery drops under 5%), battery decay fingerprinting."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
 
   - action: "android.intent.action.ACTION_POWER_CONNECTED"
+    plain_title: "Power Connected"
     pee_tier: 2
-    emoji: "😐"
+    pee_emoji: "😐"
     subject_emoji: "🔋"
     composite_glyph: "😐🔋"
-    tier_label: "Raised Eyebrow"
-    badge_color: "#F59E0B"
-    plain_trigger: "Phone connected to charger (USB cable or wireless charging pad)."
-    legitimate_use: "Triggering background backup, indexing, photo synchronization."
-    monetization_angle: "Infers nighttime sleep routines, car dock commutes, or desk arrival."
-    audhd_noise: false
-
-  - action: "android.intent.action.ACTION_POWER_DISCONNECTED"
-    pee_tier: 2
-    emoji: "😐"
-    subject_emoji: "🔋"
-    composite_glyph: "😐🔋"
-    tier_label: "Raised Eyebrow"
-    badge_color: "#F59E0B"
-    plain_trigger: "Phone unplugged from charger."
-    legitimate_use: "Throttling background jobs to save power."
-    monetization_angle: "Infers morning wake-up time, departure from home or desk."
-    audhd_noise: false
-
-  - action: "android.intent.action.DEVICE_STORAGE_LOW"
-    pee_tier: 2
-    emoji: "😐"
-    subject_emoji: "💾"
-    composite_glyph: "😐💾"
-    tier_label: "Raised Eyebrow"
-    badge_color: "#F59E0B"
-    plain_trigger: "Internal flash storage is almost completely full."
-    legitimate_use: "Clearing transient disk caches, warning user before saving large media."
-    monetization_angle: "Detects storage distress to serve cloud storage ads (Google One, OneDrive)."
-    audhd_noise: false
+    cooldown_minutes: 0
+    common_triggers: "Phone plugged into USB charger, AC adapter, or wireless charging pad."
+    legitimate_use_cases: "Starting background backup, photo indexing, or downloading offline map packs."
+    commercial_monetization_vectors: "Infers bedtime routines, arrival at home/work desk, or car dock presence."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "index_zettel_zip"
 
   # =========================================================================
-  # TIER 3: 😬 Crossed Legs (Personal / Device Pairing & Presence)
+  # TIER 3: 😬 Crossed Legs (Personal / Device Pairing & Local Storage)
   # =========================================================================
   - action: "android.bluetooth.device.action.ACL_CONNECTED"
+    plain_title: "Bluetooth Device Connected"
     pee_tier: 3
-    emoji: "😬"
+    pee_emoji: "😬"
     subject_emoji: "🎧"
     composite_glyph: "😬🎧"
-    tier_label: "Crossed Legs"
-    badge_color: "#F97316" # Orange
-    plain_trigger: "Bluetooth low-level link established with an external peripheral."
-    legitimate_use: "Smartwatch, earbuds (e.g. Soundcore C30i), hearing aid, or car infotainment sync."
-    monetization_angle: "Infers high-value hardware ownership (AirPods, Tesla, Garmin) and car presence."
-    audhd_noise: false
-
-  - action: "android.bluetooth.device.action.ACL_DISCONNECTED"
-    pee_tier: 3
-    emoji: "😬"
-    subject_emoji: "🎧"
-    composite_glyph: "😬🎧"
-    tier_label: "Crossed Legs"
-    badge_color: "#F97316"
-    plain_trigger: "Bluetooth peripheral disconnected or went out of range."
-    legitimate_use: "Pausing media, resetting connected device status."
-    monetization_angle: "Detects when you step out of your car or leave your desk."
-    audhd_noise: false
+    cooldown_minutes: 0
+    common_triggers: "Bluetooth low-level link established with earbuds, smartwatch, or car audio."
+    legitimate_use_cases: "Audio players, wearable fitness trackers, hands-free calling systems."
+    commercial_monetization_vectors: "Detects luxury device ownership (AirPods, Tesla, Garmin) and vehicle presence."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
+      - "index_zettel_zip"
 
   - action: "android.intent.action.MEDIA_SCANNER_SCAN_FILE"
+    plain_title: "New Media File Added"
     pee_tier: 3
-    emoji: "😬"
+    pee_emoji: "😬"
     subject_emoji: "📸"
     composite_glyph: "😬📸"
-    tier_label: "Crossed Legs"
-    badge_color: "#F97316"
-    plain_trigger: "A new media file (photo, video, screenshot, or download) was written to disk."
-    legitimate_use: "Gallery apps indexing new camera photos."
-    monetization_angle: "Signals camera usage, receipt downloads, or screenshots of competitor apps."
-    audhd_noise: false
-
-  - action: "android.intent.action.USER_PRESENT"
-    pee_tier: 3
-    emoji: "😬"
-    subject_emoji: "🔓"
-    composite_glyph: "😬🔓"
-    tier_label: "Crossed Legs"
-    badge_color: "#F97316"
-    plain_trigger: "User unlocked the device via fingerprint, PIN, pattern, or face unlock."
-    legitimate_use: "Triggering deferred push notifications and foreground tasks."
-    monetization_angle: "Measures exact attentive eyeball sessions and immediate intent."
-    audhd_noise: false
+    cooldown_minutes: 0
+    common_triggers: "A new photo, video, screenshot, or download was written to storage."
+    legitimate_use_cases: "Photo gallery apps indexing newly taken camera photos."
+    commercial_monetization_vectors: "Detects camera shutter activity, financial invoice downloads, or competitor app screenshots."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
 
   # =========================================================================
   # TIER 4: 😖 Hard Squinch (Baseline: "GMaps knows you're peeing")
   # =========================================================================
   - action: "android.net.wifi.WIFI_STATE_CHANGED"
+    plain_title: "Wi-Fi State Changed"
     pee_tier: 4
-    emoji: "😖"
+    pee_emoji: "😖"
     subject_emoji: "📶"
     composite_glyph: "😖📶"
-    tier_label: "Hard Squinch"
-    badge_color: "#EF4444" # Coral / Red
-    plain_trigger: "Wi-Fi radio turned on, off, enabled, or disabled."
-    legitimate_use: "Network settings diagnostics and power saver mode adjustments."
-    monetization_angle: "Detects when user leaves home Wi-Fi and connects to commercial hotspots."
-    audhd_noise: false
+    cooldown_minutes: 1
+    common_triggers: "Wi-Fi radio enabled, disabled, connecting, or disconnecting."
+    legitimate_use_cases: "Network diagnostics, automated power saver toggles."
+    commercial_monetization_vectors: "Detects departure from residential networks and connection to commercial hotspot portals."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
 
   - action: "android.net.wifi.SCAN_RESULTS"
+    plain_title: "Wi-Fi Scan Results Available"
     pee_tier: 4
-    emoji: "😖"
+    pee_emoji: "😖"
     subject_emoji: "📶"
     composite_glyph: "😖📶"
-    tier_label: "Hard Squinch"
-    badge_color: "#EF4444"
-    plain_trigger: "Wi-Fi scan completed; visible BSSIDs and signal strengths updated."
-    legitimate_use: "Selecting the best Wi-Fi access point or enterprise network handoff."
-    monetization_angle: "Fine indoor triangulation: pinpoints which aisle in a store, conference booth, or restroom stall you are in without GPS."
-    audhd_noise: false
-
-  - action: "android.intent.action.NEW_OUTGOING_CALL"
-    pee_tier: 4
-    emoji: "😖"
-    subject_emoji: "📞"
-    composite_glyph: "😖📞"
-    tier_label: "Hard Squinch"
-    badge_color: "#EF4444"
-    plain_trigger: "A phone call is being dialed out."
-    legitimate_use: "VoIP dialer rerouting, enterprise call management."
-    monetization_angle: "Competitor intelligence, financial/insurance broker interception, call telemetry."
-    audhd_noise: false
+    cooldown_minutes: 2
+    common_triggers: "Wi-Fi scan completed; visible BSSIDs and signal strengths updated."
+    legitimate_use_cases: "Enterprise access point roaming, selecting strongest Wi-Fi connection."
+    commercial_monetization_vectors: "Fine indoor micro-triangulation: pinpoints which store aisle or restroom stall you are in without GPS."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
 
   - action: "android.location.PROVIDERS_CHANGED"
+    plain_title: "Location Providers Changed"
     pee_tier: 4
-    emoji: "😖"
+    pee_emoji: "😖"
     subject_emoji: "📍"
     composite_glyph: "😖📍"
-    tier_label: "Hard Squinch"
-    badge_color: "#EF4444"
-    plain_trigger: "GPS or network location provider was toggled on or off."
-    legitimate_use: "Navigation apps warning the user that location services are disabled."
-    monetization_angle: "Detects location evasive behaviors and privacy-seeking states."
-    audhd_noise: false
-
-  # =========================================================================
-  # TIER 5: 🚨 Full Siren (Critical Leak / Unprotected Sensitive Ingress)
-  # =========================================================================
-  - action: "net.artkitty.telemeowtrics.UNPROTECTED_LEAK"
-    pee_tier: 5
-    emoji: "🚨"
-    subject_emoji: "🪪"
-    composite_glyph: "🚨🪪"
-    tier_label: "Full Siren"
-    badge_color: "#991B1B" # Deep Crimson
-    plain_trigger: "Implicit intent with no component restriction carrying sensitive extras (tokens, passwords, clipboard, or GPS)."
-    legitimate_use: "None. Malformed or dangerous architectural anti-pattern."
-    monetization_angle: "Cross-app snooping, session token hijacking, credential scraping."
-    audhd_noise: false
-
-  - action: "android.provider.Telephony.SMS_RECEIVED"
-    pee_tier: 5
-    emoji: "🚨"
-    subject_emoji: "🪪"
-    composite_glyph: "🚨🪪"
-    tier_label: "Full Siren"
-    badge_color: "#991B1B"
-    plain_trigger: "Incoming SMS message received."
-    legitimate_use: "Default SMS app, 2FA autofill verification."
-    monetization_angle: "2FA code interception, personal message scraping, financial transaction detection."
-    audhd_noise: false
+    cooldown_minutes: 0
+    common_triggers: "GPS, Network, or Fused Location Provider was toggled on or off."
+    legitimate_use_cases: "Turn-by-turn navigation apps alerting the user that GPS is disabled."
+    commercial_monetization_vectors: "Detects location-evasive behaviors and privacy-seeking states."
+    default_selected_actions:
+      - "log_jrnlr_md"
+      - "ifw_block_trackers"
